@@ -63,6 +63,17 @@ export function diagnose(err) {
         'placeholder text is left in it.',
     };
   }
+  /* Supavisor answers for a tenant whose database it cannot reach. On Supabase
+     that is almost always a free project paused after a week of inactivity. */
+  if (/EAUTHQUERY|connection to database not available/i.test(message)) {
+    return {
+      database: 'paused',
+      hint:
+        'The connection pooler is reachable but the database behind it is not. ' +
+        'A free Supabase project pauses after a week without activity: open the ' +
+        'project at supabase.com and press Restore, then retry in a minute.',
+    };
+  }
   if (/max client connections reached|too many clients/i.test(message)) {
     return {
       database: 'connection_limit',

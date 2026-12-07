@@ -161,8 +161,11 @@ requests — open `https://your-site/api/health` first when something is wrong:
 When it fails it names the cause and what to do about it: `sessions:
 "not_configured"` (JWT_SECRET missing), `not_configured`
 (DATABASE_URL missing), `host_not_found`, `unreachable` (often the IPv6-only
-direct Supabase host), `authentication_failed`, `not_found` (no such database),
-`tls_rejected`, or `schema: "missing"` when the tables have not been imported.
+direct Supabase host), `paused` (the pooler answers but the database behind it
+does not — a free Supabase project pauses after a week of inactivity and is
+restored from its dashboard), `authentication_failed`, `not_found` (no such
+database), `tls_rejected`, or `schema: "missing"` when the tables have not been
+imported.
 It reports configuration state only — never data, credentials or the
 connection string.
 
